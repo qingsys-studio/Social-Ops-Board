@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>海外社媒运营总控看板</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3.5" y="4.5" width="7" height="7" rx="1.6" />
+            <rect x="13.5" y="4.5" width="7" height="7" rx="1.6" />
+            <rect x="3.5" y="14.5" width="7" height="5" rx="1.6" />
+            <rect x="13.5" y="12.5" width="7" height="7" rx="1.6" />
+          </svg>
+        </span>
+        <div>
+          <h1>海外社媒运营总控看板</h1>
+          <p class="brand-sub">隔离窗口 · 平台工作台 · 今日节奏</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <time id="todayLabel" class="today-label"></time>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="切换浅色或深色主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 3v1.6M12 19.4V21M4.9 4.9l1.1 1.1M18 18l1.1 1.1M3 12h1.6M19.4 12H21M4.9 19.1 6 18M18 6l1.1-1.1" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M16.5 13.2A6.4 6.4 0 0 1 10.8 7a6.5 6.5 0 1 0 5.7 6.2Z" />
+          </svg>
+        </button>
+        <button type="button" class="btn btn-ghost" id="openSettings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 3.5v2.2M12 18.3V20.5M4.8 6.4l1.6 1.6M17.6 16l1.6 1.6M3.5 12h2.2M18.3 12H20.5M4.8 17.6l1.6-1.6M17.6 8l1.6-1.6" />
+          </svg>
+          设置
+        </button>
+      </div>
+    </header>
+
+    <nav class="platform-tabs" id="platformTabs" aria-label="平台"></nav>
+
+    <div class="empty-state workspace-empty" id="workspaceEmpty" hidden>
+      <div>
+        <div class="empty-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="4.5" width="7" height="7" rx="1.6"/></svg>
+        </div>
+        <strong>还没有平台</strong>
+        <p class="muted">新增一个平台后，草稿、问题和文案日志都会跟着这个平台走。</p>
+        <button type="button" class="btn btn-primary" id="emptyAddPlatform">+ 新增平台</button>
+      </div>
+    </div>
+
+    <main id="workspace" hidden>
+      <section class="platform-head" aria-labelledby="currentPlatformName">
+        <div class="head-identity">
+          <div class="head-title-row">
+            <h2 id="currentPlatformName"></h2>
+            <div class="stage-picker" id="stagePicker">
+              <button type="button" class="stage-capsule" id="stageCapsule" aria-haspopup="listbox" aria-expanded="false" aria-label="切换平台阶段">
+                <span class="dot" id="stageCapsuleDot" data-tone="idle"></span>
+                <span id="stageCapsuleLabel">待启动</span>
+              </button>
+              <div class="stage-menu" id="stageMenu" hidden role="listbox" aria-label="平台阶段">
+                <button type="button" role="option" data-stage="待启动"><span class="dot" data-tone="idle"></span>待启动</button>
+                <button type="button" role="option" data-stage="养号期"><span class="dot" data-tone="warn"></span>养号期</button>
+                <button type="button" role="option" data-stage="正常运营"><span class="dot" data-tone="ok"></span>正常运营</button>
+              </div>
+            </div>
+          </div>
+          <p class="account" id="currentAccount"></p>
+        </div>
+        <div class="head-counts">
+          <div class="count-group">
+            <div class="count"><b id="countComments">0</b><span>今日评论</span></div>
+            <button type="button" class="btn" data-checkin="comment">+1 评论</button>
+          </div>
+          <div class="count-group">
+            <div class="count"><b id="countPosts">0</b><span>今日发帖</span></div>
+            <button type="button" class="btn" data-checkin="post">+1 发帖</button>
+          </div>
+          <div class="count-group">
+            <div class="count"><b id="countGroups">0</b><span>今日加群</span></div>
+            <button type="button" class="btn" data-checkin="group">+1 加群</button>
+          </div>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn btn-primary" id="openPlatform">进入平台</button>
+          <button type="button" class="btn btn-ghost" id="editPlatform">编辑平台</button>
+          <p class="open-status" id="openStatus"></p>
+        </div>
+        <p class="rules" id="currentRules"></p>
+      </section>
+
+      <section class="relay" aria-labelledby="relayTitle">
+        <form class="relay-form" id="relayForm">
+          <label class="field field-grow">
+            <span id="relayTitle">安全传链桥</span>
+            <input id="relayUrl" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="粘贴帖子地址，追踪参数会在推送前清洗" />
+          </label>
+          <button type="submit" class="btn btn-primary" id="relaySubmit">清洗并在隔离窗口打开</button>
+        </form>
+        <p class="relay-status" id="relayStatus" hidden></p>
+      </section>
+
+      <nav class="pane-tabs" aria-label="当前平台工作区">
+        <button type="button" class="pane-tab is-active" data-pane="drafts">草稿与文案</button>
+        <button type="button" class="pane-tab" data-pane="issues">问题与方案 <span class="count-badge" id="issueBadge">0</span></button>
+        <button type="button" class="pane-tab" data-pane="logs">文案日志</button>
+      </nav>
+
+      <section class="panel pane" id="paneDrafts">
+        <div class="panel-head">
+          <h2>本平台草稿</h2>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-ghost" id="exportMarkdown" disabled>导出 Markdown</button>
+            <button type="button" class="btn btn-primary" id="newDraft">新建草稿</button>
+          </div>
+        </div>
+        <div class="drafts-layout">
+          <aside class="draft-list-wrap">
+            <div class="draft-filters">
+              <input id="draftSearch" type="search" placeholder="搜索标题或正文" />
+              <select id="draftFilter" aria-label="按状态筛选草稿">
+                <option value="all">全部状态</option>
+                <option value="暂存草稿">暂存草稿</option>
+                <option value="已发送">已发送</option>
+              </select>
+            </div>
+            <div class="draft-list" id="draftList"></div>
+          </aside>
+          <div class="draft-editor" id="draftEditor"></div>
+        </div>
+      </section>
+
+      <section class="panel pane" id="paneIssues" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>本平台问题与方案</h2>
+            <label class="generic-toggle"><input type="checkbox" id="showGenericIssues" /> 含历史通用记录</label>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-ghost" id="migrateGeneric" hidden>把通用记录迁到当前平台</button>
+            <button type="button" class="btn btn-ghost" id="exportIssues">导出 Markdown</button>
+            <button type="button" class="btn btn-primary" id="newIssue">+ 新建问题</button>
+          </div>
+        </div>
+        <div class="issue-filters">
+          <input id="issueSearch" type="search" placeholder="搜索标题、现象或方案" />
+          <select id="issueStatusFilter" aria-label="按状态筛选">
+            <option value="all">全部状态</option>
+            <option value="待处理">待处理</option>
+            <option value="处理中">处理中</option>
+            <option value="已解决">已解决</option>
+            <option value="搁置">搁置</option>
+          </select>
+          <select id="issuePriorityFilter" aria-label="按优先级筛选">
+            <option value="all">全部优先级</option>
+            <option>高</option>
+            <option>中</option>
+            <option>低</option>
+          </select>
+        </div>
+        <div class="issue-list" id="issueList"></div>
+      </section>
+
+      <section class="panel pane" id="paneLogs" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>本平台文案日志</h2>
+            <p class="hint">只记录暂存草稿和已发送文案。</p>
+          </div>
+        </div>
+        <ol class="log-list" id="logList"></ol>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="modal" id="settingsModal">
+    <form class="modal-card" id="settingsForm" novalidate>
+      <div class="modal-head">
+        <h2>指纹浏览器设置</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="关闭设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <label class="field">
+        <span>Local API 地址</span>
+        <input id="cfgApiBase" type="text" spellcheck="false" />
+      </label>
+      <label class="field">
+        <span>打开窗口接口</span>
+        <input id="cfgOpenEndpoint" type="text" spellcheck="false" />
+      </label>
+      <p class="hint">默认地址为 http://127.0.0.1:54345，打开接口为 /browser/open。仅允许本机地址。</p>
+      <div class="field">
+        <span>当前数据目录</span>
+        <p class="data-dir" id="dataDirPath">读取中…</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="testConnection">测试连接</button>
+        <div class="modal-actions-right">
+          <button type="button" class="btn btn-ghost" data-close-modal>取消</button>
+          <button type="button" class="btn btn-primary" id="saveSettings">保存设置</button>
+        </div>
+      </div>
+      <p class="modal-status" id="settingsStatus" hidden></p>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="editModal">
+    <form class="modal-card" id="editForm" novalidate>
+      <div class="modal-head">
+        <h2 id="editTitle">编辑平台</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="关闭编辑">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <input type="hidden" id="editId" />
+      <input type="hidden" id="editMode" value="edit" />
+      <label class="field">
+        <span>平台名称</span>
+        <input id="editName" type="text" required />
+      </label>
+      <label class="field">
+        <span>账号标识</span>
+        <input id="editAccount" type="text" />
+      </label>
+      <label class="field">
+        <span>阶段</span>
+        <select id="editStage" aria-label="平台阶段">
+          <option>待启动</option>
+          <option>养号期</option>
+          <option>正常运营</option>
+        </select>
+      </label>
+      <div class="field">
+        <span>profileId</span>
+        <div class="inline-field">
+          <input id="editProfileId" type="text" spellcheck="false" placeholder="比特浏览器窗口 ID，也可手动粘贴" />
+          <button type="button" class="btn btn-ghost" id="pullProfiles">从比特浏览器拉取</button>
+        </div>
+        <select id="profilePicker" hidden aria-label="选择已拉取的窗口"></select>
+        <p class="modal-status" id="profilePullStatus" hidden></p>
+      </div>
+      <label class="field">
+        <span>默认入口网址（仅通过隔离浏览器打开）</span>
+        <input id="editDefaultUrl" type="text" spellcheck="false" placeholder="例如平台首页，不会在本页生成可点击链接" />
+      </label>
+      <label class="field">
+        <span>每日规则</span>
+        <textarea id="editRules" rows="3"></textarea>
+      </label>
+      <label class="field">
+        <span>备注</span>
+        <textarea id="editNotes" rows="3"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="deletePlatform" hidden>删除平台</button>
+        <div class="modal-actions-right">
+          <button type="button" class="btn btn-ghost" data-close-modal>取消</button>
+          <button type="button" class="btn btn-primary" id="savePlatform">保存</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="issueModal">
+    <form class="modal-card modal-wide" id="issueForm" novalidate>
+      <div class="modal-head">
+        <h2>新建问题</h2>
+        <button type="button" class="icon-btn" data-close-modal aria-label="关闭新建问题">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <label class="field">
+        <span>问题标题</span>
+        <input id="issueTitle" type="text" required />
+      </label>
+      <p class="hint" id="issuePlatformHint">将归属当前平台。</p>
+      <label class="field">
+        <span>优先级</span>
+        <select id="issuePriority">
+          <option>高</option>
+          <option selected>中</option>
+          <option>低</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>问题现象与背景</span>
+        <textarea id="issueSymptom" rows="4"></textarea>
+      </label>
+      <label class="field">
+        <span>计划解决方案</span>
+        <textarea id="issuePlan" rows="4"></textarea>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>取消</button>
+        <button type="button" class="btn btn-primary" id="saveIssue">保存问题</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
