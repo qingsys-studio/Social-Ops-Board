@@ -1,6 +1,6 @@
 {
   "name": "social-ops-board",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "description": "本地海外社媒运营总控看板",
   "author": "QingSys",
@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node server.js",
     "desktop": "electron .",
-    "build:win": "electron-builder --win portable"
+    "build:win": "node scripts/build-win.mjs"
   },
   "engines": {
     "node": ">=18"

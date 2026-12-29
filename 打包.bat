@@ -60,7 +60,7 @@ echo 开始打包 Windows 便携版...
 call npm run build:win
 if errorlevel 1 (
   echo.
-  echo 打包失败。若提示 dist\win-unpacked\resources\app.asar 被占用，请关闭正在运行的旧安装包后重试。
+  echo 打包失败。请查看上方完整报错后重试。
   pause
   exit /b 1
 )

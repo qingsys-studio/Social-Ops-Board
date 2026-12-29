@@ -30,7 +30,7 @@ npm run build:win
 
 也可以在项目根目录双击 `打包.bat`。脚本会读取当前版本，允许保持、补丁升级或手动输入 `x.y.z`，然后执行 `npm run build:win`。
 
-产物在 `dist/`，文件名带版本号，例如 `QingSys-Social-Ops-Board-1.2.0-portable.exe`。`data/` 不会打进安装包。便携版运行时，把本地 `data/` 文件夹拷到 `.exe` 同级目录即可迁移数据；若没有便携目录环境变量，则回退到系统用户数据目录。
+产物在 `dist/`，文件名带版本号，例如 `QingSys-Social-Ops-Board-1.2.0-portable.exe`。打包脚本先在临时目录生成，再把 exe 复制回 `dist/`，避免 `dist/win-unpacked` 被占用时中断。`data/` 不会打进安装包。便携版运行时，把本地 `data/` 文件夹拷到 `.exe` 同级目录即可迁移数据；若没有便携目录环境变量，则回退到系统用户数据目录。
 
 双击 `GitHub提交.bat` 可按同一套版本规则写回 `package.json`，再提交并推送到 `https://github.com/qingsys-studio/Social-Ops-Board.git`。`data/`、`node_modules/` 和 `dist/` 已在 `.gitignore` 中排除。
 
