@@ -63,14 +63,29 @@
           <div class="head-title-row">
             <h2 id="currentPlatformName"></h2>
             <div class="stage-picker" id="stagePicker">
-              <button type="button" class="stage-capsule" id="stageCapsule" aria-haspopup="listbox" aria-expanded="false" aria-label="切换平台阶段">
+              <button type="button" class="stage-capsule" id="stageCapsule" aria-haspopup="listbox" aria-expanded="false" aria-controls="stageMenu" aria-label="切换平台阶段">
                 <span class="dot" id="stageCapsuleDot" data-tone="idle"></span>
                 <span id="stageCapsuleLabel">待启动</span>
+                <svg class="stage-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M4 6.2 8 10l4-3.8" />
+                </svg>
               </button>
               <div class="stage-menu" id="stageMenu" hidden role="listbox" aria-label="平台阶段">
-                <button type="button" role="option" data-stage="待启动"><span class="dot" data-tone="idle"></span>待启动</button>
-                <button type="button" role="option" data-stage="养号期"><span class="dot" data-tone="warn"></span>养号期</button>
-                <button type="button" role="option" data-stage="正常运营"><span class="dot" data-tone="ok"></span>正常运营</button>
+                <button type="button" role="option" data-stage="待启动">
+                  <span class="dot" data-tone="idle"></span>
+                  <span>待启动</span>
+                  <svg class="stage-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.4 8.2 6.5 11.2 12.6 4.8" /></svg>
+                </button>
+                <button type="button" role="option" data-stage="养号期">
+                  <span class="dot" data-tone="warn"></span>
+                  <span>养号期</span>
+                  <svg class="stage-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.4 8.2 6.5 11.2 12.6 4.8" /></svg>
+                </button>
+                <button type="button" role="option" data-stage="正常运营">
+                  <span class="dot" data-tone="ok"></span>
+                  <span>正常运营</span>
+                  <svg class="stage-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.4 8.2 6.5 11.2 12.6 4.8" /></svg>
+                </button>
               </div>
             </div>
           </div>

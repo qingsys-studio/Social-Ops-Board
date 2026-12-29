@@ -494,15 +494,25 @@ function renderStageCapsule(stage) {
   });
 }
 
+function stageMenuButtons() {
+  return [...els.stageMenu.querySelectorAll('[data-stage]')];
+}
+
 function closeStageMenu() {
   els.stageMenu.hidden = true;
   els.stageCapsule.setAttribute('aria-expanded', 'false');
 }
 
+function openStageMenu() {
+  els.stageMenu.hidden = false;
+  els.stageCapsule.setAttribute('aria-expanded', 'true');
+  const selected = els.stageMenu.querySelector('[aria-selected="true"]') || stageMenuButtons()[0];
+  selected?.focus();
+}
+
 function toggleStageMenu() {
-  const open = els.stageMenu.hidden;
-  els.stageMenu.hidden = !open;
-  els.stageCapsule.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (els.stageMenu.hidden) openStageMenu();
+  else closeStageMenu();
 }
 
 function resetModal(dialog) {
@@ -606,10 +616,18 @@ els.stageCapsule.addEventListener('click', (event) => {
   toggleStageMenu();
 });
 
+els.stageCapsule.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    openStageMenu();
+  }
+});
+
 els.stageMenu.addEventListener('click', async (event) => {
   const btn = event.target.closest('[data-stage]');
   const platform = currentPlatform();
   closeStageMenu();
+  els.stageCapsule.focus();
   if (!btn || !platform || platform.stage === btn.dataset.stage) return;
   try {
     const data = await api(`/api/platforms/${platform.id}`, {
@@ -624,12 +642,33 @@ els.stageMenu.addEventListener('click', async (event) => {
   }
 });
 
+els.stageMenu.addEventListener('keydown', (event) => {
+  const buttons = stageMenuButtons();
+  const index = buttons.indexOf(document.activeElement);
+  if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    buttons[(index + 1 + buttons.length) % buttons.length]?.focus();
+  } else if (event.key === 'ArrowUp') {
+    event.preventDefault();
+    buttons[(index - 1 + buttons.length) % buttons.length]?.focus();
+  } else if (event.key === 'Escape') {
+    event.preventDefault();
+    closeStageMenu();
+    els.stageCapsule.focus();
+  } else if (event.key === 'Tab') {
+    closeStageMenu();
+  }
+});
+
 document.addEventListener('click', (event) => {
   if (!els.stagePicker.contains(event.target)) closeStageMenu();
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') closeStageMenu();
+  if (event.key === 'Escape' && !els.stageMenu.hidden) {
+    closeStageMenu();
+    els.stageCapsule.focus();
+  }
 });
 
 document.querySelector('.head-counts').addEventListener('click', async (event) => {
