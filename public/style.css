@@ -127,11 +127,16 @@ button {
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  overflow: hidden;
+  background: transparent;
 }
 
-.brand-mark svg,
+.brand-mark img {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
 .icon-btn svg,
 .btn svg {
   width: 18px;

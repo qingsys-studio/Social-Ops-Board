@@ -3,6 +3,14 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
 const APP_TITLE = 'QingSys 社媒运营看板';
+const APP_ID = 'com.qingsys.social-ops-board';
+
+function resolveIconPath() {
+  if (app.isPackaged) {
+    return path.join(process.resourcesPath, 'icon.ico');
+  }
+  return path.join(__dirname, '..', 'build', 'icon.ico');
+}
 
 let mainWindow = null;
 let serverHandle = null;
@@ -66,6 +74,7 @@ async function createWindow() {
     minWidth: 1024,
     minHeight: 700,
     title: APP_TITLE,
+    icon: resolveIconPath(),
     autoHideMenuBar: true,
     show: false,
     webPreferences: {
@@ -103,6 +112,8 @@ async function createWindow() {
 
   await mainWindow.loadURL(`${allowedOrigin}/`);
 }
+
+app.setAppUserModelId(APP_ID);
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {

@@ -1,6 +1,6 @@
 {
   "name": "social-ops-board",
-  "version": "0.2.3",
+  "version": "0.2.5",
   "private": true,
   "description": "本地海外社媒运营总控看板",
   "author": "QingSys",
@@ -19,7 +19,8 @@
   },
   "devDependencies": {
     "electron": "^33.3.1",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2"
   },
   "build": {
     "appId": "com.qingsys.social-ops-board",
@@ -31,8 +32,17 @@
       "server.js",
       "public/**/*",
       "electron/**/*",
+      "build/icon.ico",
+      "build/icon.png",
       "package.json"
     ],
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "icon": "build/icon.ico",
     "asar": true,
     "extraMetadata": {
       "main": "electron/main.cjs"
@@ -41,6 +51,7 @@
       "target": [
         "portable"
       ],
+      "icon": "build/icon.ico",
       "signAndEditExecutable": false
     },
     "portable": {

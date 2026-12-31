@@ -20,7 +20,7 @@ npm install
 npm run desktop
 ```
 
-会打开独立窗口「QingSys 社媒运营看板」，不依赖系统浏览器。开发模式下继续使用项目根目录的 `data/`。
+会打开独立窗口「QingSys 社媒运营看板」，不依赖系统浏览器。开发模式下继续使用项目根目录的 `data/`。窗口、任务栏和便携版 exe 使用 `build/icon.ico`。
 
 ## 打包 Windows 便携版
 

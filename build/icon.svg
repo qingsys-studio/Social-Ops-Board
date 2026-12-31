@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="QingSys 社媒运营看板">
+  <rect x="16" y="16" width="224" height="224" rx="56" fill="#0F6F68"/>
+  <rect x="48" y="48" width="72" height="72" rx="18" fill="#E7F6F4"/>
+  <rect x="136" y="48" width="72" height="72" rx="18" fill="#E7F6F4"/>
+  <rect x="48" y="136" width="72" height="72" rx="18" fill="#E7F6F4"/>
+  <rect x="136" y="136" width="72" height="72" rx="18" fill="#E7F6F4"/>
+  <circle cx="188" cy="68" r="10" fill="#E0A04A"/>
+  <circle cx="156" cy="188" r="10" fill="#1AA89C"/>
+</svg>
